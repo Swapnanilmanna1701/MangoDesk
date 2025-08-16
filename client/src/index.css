@@ -1,0 +1,164 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(0 0% 98%);
+  --foreground: hsl(222 15% 8%);
+  --card: hsl(0 0% 100%);
+  --card-foreground: hsl(222 15% 8%);
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(222 15% 8%);
+  --primary: hsl(242 100% 65%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(210 40% 98%);
+  --secondary-foreground: hsl(222 15% 8%);
+  --muted: hsl(210 40% 98%);
+  --muted-foreground: hsl(215 16% 47%);
+  --accent: hsl(210 40% 98%);
+  --accent-foreground: hsl(222 15% 8%);
+  --destructive: hsl(0 84% 60%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(214 32% 91%);
+  --input: hsl(214 32% 91%);
+  --ring: hsl(242 100% 65%);
+  --chart-1: hsl(242 100% 65%);
+  --chart-2: hsl(159 100% 50%);
+  --chart-3: hsl(39 100% 60%);
+  --chart-4: hsl(150 100% 45%);
+  --chart-5: hsl(330 100% 60%);
+  --sidebar: hsl(0 0% 100%);
+  --sidebar-foreground: hsl(222 15% 8%);
+  --sidebar-primary: hsl(242 100% 65%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(210 40% 98%);
+  --sidebar-accent-foreground: hsl(222 15% 8%);
+  --sidebar-border: hsl(214 32% 91%);
+  --sidebar-ring: hsl(242 100% 65%);
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: 'Fira Code', ui-monospace, SFMono-Regular, monospace;
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: hsl(222 47% 3%);
+  --foreground: hsl(215 25% 95%);
+  --card: hsl(222 40% 6%);
+  --card-foreground: hsl(215 25% 95%);
+  --popover: hsl(222 40% 6%);
+  --popover-foreground: hsl(215 25% 95%);
+  --primary: hsl(242 100% 70%);
+  --primary-foreground: hsl(222 47% 3%);
+  --secondary: hsl(222 30% 10%);
+  --secondary-foreground: hsl(215 25% 95%);
+  --muted: hsl(222 30% 10%);
+  --muted-foreground: hsl(215 16% 65%);
+  --accent: hsl(222 30% 10%);
+  --accent-foreground: hsl(215 25% 95%);
+  --destructive: hsl(0 84% 60%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(222 30% 15%);
+  --input: hsl(222 30% 15%);
+  --ring: hsl(242 100% 70%);
+  --chart-1: hsl(242 100% 70%);
+  --chart-2: hsl(159 100% 50%);
+  --chart-3: hsl(39 100% 60%);
+  --chart-4: hsl(150 100% 45%);
+  --chart-5: hsl(330 100% 60%);
+  --sidebar: hsl(222 40% 6%);
+  --sidebar-foreground: hsl(215 25% 95%);
+  --sidebar-primary: hsl(242 100% 70%);
+  --sidebar-primary-foreground: hsl(222 47% 3%);
+  --sidebar-accent: hsl(222 30% 10%);
+  --sidebar-accent-foreground: hsl(215 25% 95%);
+  --sidebar-border: hsl(222 30% 15%);
+  --sidebar-ring: hsl(242 100% 70%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+@keyframes fadeIn {
+  0% { 
+    opacity: 0; 
+    transform: translateY(20px); 
+  }
+  100% { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.3);
+  }
+  50% {
+    box-shadow: 0 0 30px hsl(var(--primary) / 0.5);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+.animate-glow {
+  animation: glow 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Futuristic glass effect */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark .glass {
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Futuristic scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary) / 0.5);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary));
+}
+
+/* Smooth transitions */
+* {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
