@@ -4,6 +4,7 @@ import { storage } from "./storage";
 import { generateSummary, countWords, calculateCompressionRatio } from "./services/openai";
 import { sendSummaryEmail, validateEmailList } from "./services/email";
 import { upload, extractTextFromFile, validateFileContent } from "./services/fileProcessor";
+import { generateDocument } from "./services/document";
 import { insertSummarySchema, insertEmailLogSchema, insertUserSchema, loginSchema } from "@shared/schema";
 import { hashPassword, comparePasswords, generateToken, authenticateToken } from "./auth";
 import { z } from "zod";
@@ -198,9 +199,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
       await sendSummaryEmail({
         recipients: emailRecipients,
         subject: subject || `Meeting Summary: ${summary.title}`,
-        summary: summary.generatedSummary,
+        summary: summary,
         additionalMessage: message,
-        includePdf: includePdf || false
+        includePdf: includePdf || false,
+        includeDocx: req.body.includeDocx || false
       });
 
       // Log the email
@@ -265,6 +267,64 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(summary);
     } catch (error: any) {
       res.status(500).json({ message: error.message });
+    }
+  });
+
+  // Download summary as PDF (protected)
+  app.get("/api/summaries/:id/download/pdf", authenticateToken, async (req, res) => {
+    try {
+      const { id } = req.params;
+      const summary = await storage.getSummary(id);
+      
+      if (!summary) {
+        return res.status(404).json({ message: "Summary not found" });
+      }
+
+      const pdfBuffer = await generateDocument({
+        summary,
+        format: 'pdf',
+        includeMetadata: true
+      });
+
+      const filename = `${summary.title.replace(/[^a-z0-9]/gi, '_').toLowerCase()}_summary.pdf`;
+      
+      res.setHeader('Content-Type', 'application/pdf');
+      res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
+      res.setHeader('Content-Length', pdfBuffer.length);
+      
+      res.send(pdfBuffer);
+    } catch (error: any) {
+      console.error('PDF generation error:', error);
+      res.status(500).json({ message: 'Failed to generate PDF: ' + error.message });
+    }
+  });
+
+  // Download summary as DOCX (protected)
+  app.get("/api/summaries/:id/download/docx", authenticateToken, async (req, res) => {
+    try {
+      const { id } = req.params;
+      const summary = await storage.getSummary(id);
+      
+      if (!summary) {
+        return res.status(404).json({ message: "Summary not found" });
+      }
+
+      const docxBuffer = await generateDocument({
+        summary,
+        format: 'docx',
+        includeMetadata: true
+      });
+
+      const filename = `${summary.title.replace(/[^a-z0-9]/gi, '_').toLowerCase()}_summary.docx`;
+      
+      res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+      res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
+      res.setHeader('Content-Length', docxBuffer.length);
+      
+      res.send(docxBuffer);
+    } catch (error: any) {
+      console.error('DOCX generation error:', error);
+      res.status(500).json({ message: 'Failed to generate DOCX: ' + error.message });
     }
   });
 

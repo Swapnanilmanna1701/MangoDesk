@@ -18,6 +18,7 @@ export function EmailSharing({ summary }: EmailSharingProps) {
   const [subject, setSubject] = useState(summary?.title || "Meeting Summary");
   const [message, setMessage] = useState("");
   const [includePdf, setIncludePdf] = useState(true);
+  const [includeDocx, setIncludeDocx] = useState(false);
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
@@ -30,6 +31,7 @@ export function EmailSharing({ summary }: EmailSharingProps) {
         subject,
         message,
         includePdf,
+        includeDocx,
       });
       return await response.json();
     },
@@ -132,25 +134,39 @@ export function EmailSharing({ summary }: EmailSharingProps) {
         </div>
 
         {/* Send Options */}
-        <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-3">
-            <Checkbox
-              id="includePdf"
-              checked={includePdf}
-              onCheckedChange={(checked) => setIncludePdf(checked as boolean)}
-            />
-            <label htmlFor="includePdf" className="text-sm">
-              Include text attachment
-            </label>
+        <div className="space-y-4">
+          <div className="flex flex-wrap gap-6">
+            <div className="flex items-center space-x-3">
+              <Checkbox
+                id="includePdf"
+                checked={includePdf}
+                onCheckedChange={(checked) => setIncludePdf(checked as boolean)}
+              />
+              <label htmlFor="includePdf" className="text-sm">
+                Include PDF attachment
+              </label>
+            </div>
+            <div className="flex items-center space-x-3">
+              <Checkbox
+                id="includeDocx"
+                checked={includeDocx}
+                onCheckedChange={(checked) => setIncludeDocx(checked as boolean)}
+              />
+              <label htmlFor="includeDocx" className="text-sm">
+                Include DOCX attachment
+              </label>
+            </div>
           </div>
-          <Button
-            onClick={handleSendEmail}
-            disabled={sendEmailMutation.isPending || !summary}
-            className="bg-green-500 hover:bg-green-600"
-          >
-            <Send className="mr-2" size={16} />
-            {sendEmailMutation.isPending ? "Sending..." : "Send Email"}
-          </Button>
+          <div className="flex justify-end">
+            <Button
+              onClick={handleSendEmail}
+              disabled={sendEmailMutation.isPending || !summary}
+              className="bg-green-500 hover:bg-green-600"
+            >
+              <Send className="mr-2" size={16} />
+              {sendEmailMutation.isPending ? "Sending..." : "Send Email"}
+            </Button>
+          </div>
         </div>
       </div>
     </div>

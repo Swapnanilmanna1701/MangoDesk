@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { Wand2, Copy, RotateCcw, Clock, FileText, Minimize } from "lucide-react";
+import { Wand2, Copy, RotateCcw, Clock, FileText, Minimize, Download } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
+import { SummaryPreview } from "@/components/SummaryPreview";
 import type { Summary } from "@shared/schema";
 
 interface SummaryGenerationProps {
@@ -151,6 +152,9 @@ export function SummaryGeneration({
           <div className="flex items-center justify-between">
             <label className="block text-sm font-medium mb-2">Generated Summary</label>
             <div className="flex space-x-2">
+              {generatedSummary && (
+                <SummaryPreview summary={generatedSummary} />
+              )}
               <Button
                 variant="ghost"
                 size="sm"
